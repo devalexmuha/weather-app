@@ -1,0 +1,267 @@
+:root {
+  --main-color: #fff;
+  --container-width: 1200px;
+  --container-spacing: 20px;
+  --main-font: system-ui, -apple-system, 
+        "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", 
+        "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", 
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--main-font);
+  color: var(--main-color);
+}
+
+body, h1, h2, h3, h4, h5, h6, p, ul, ol, li, figure, figcaption, blockquote, dl, dd {
+  margin: 0;
+}
+
+ul, ol {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  flex-direction: column;
+  background-color: rgb(71, 174, 234);
+}
+
+.container {
+  max-width: calc(var(--container-width) + var(--container-spacing) * 2);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--container-spacing);
+}
+
+.weather-app__inner{
+    margin-top: max(20px, 5dvh);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.weather-app__header{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.weather-app__date{
+    display: flex;
+    align-items: center;
+}
+
+.location{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon{
+    width: 2.5rem;
+    height: 2.5rem;
+    position: relative;
+    filter: drop-shadow(0 0 0.5rem rgba(0, 0, 0, 0.5));
+}
+
+.weather-info{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    margin-top: max(20px, 15dvh);
+}
+
+.weather-info__large-icon{
+    display: block;
+    max-width: 12rem;
+    filter: drop-shadow(0.25rem 0.25rem 1rem rgba(0, 0, 0, 0.5));
+}
+
+.weather-details{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.temperature-details{
+    display: flex;
+    gap: 20px;
+}
+
+.temperature-details__item{
+    text-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
+    font-size: 4.0rem;
+    font-weight: lighter;
+}
+
+.weather-details__items{
+    display: flex;
+    gap: 15px;
+}
+
+.weather-details__item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.text-item{
+    font-size: 1.15rem;
+    text-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
+}
+
+.date__info{
+    font-weight: 600;
+    font-size: 1.2rem;
+    text-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
+}
+
+.location, .date, .btn,
+select {
+    cursor: pointer;
+}
+
+.modal {
+    border: 1px solid #efefef;
+    padding: 0;
+    border-radius: 7px;
+    filter: drop-shadow(0.25rem 0.25rem 1rem rgba(0, 0, 0, 0.5));
+}
+
+.modal__inner{
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    min-width: 300px;
+}
+
+.modal__title{
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.modal-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+}
+
+.modal-form__item{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.modal-form__buttons{
+    display: flex;
+    justify-content: space-between;
+}
+
+.modal-form{
+    width: 100%;
+}
+
+.modal-form__item, .modal-form__buttons{
+    width: 100%;
+}
+
+.btn{
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 1rem;
+}
+
+.modal-form__select {
+    height: 38px;
+    padding: 0 12px;
+    border: 2px solid #eeeeee;
+    border-radius: 4px;
+    font-size: 1rem;
+    outline: none;
+    appearance: none;
+}
+
+@media (max-width: 768px) {
+    .weather-info {
+        margin-top: max(20px, 12dvh);
+    }
+
+    .weather-info__large-icon {
+        max-width: 10rem;
+    }
+
+    .temperature-details__item {
+        font-size: 3.2rem;
+    }
+
+    .modal__inner {
+        min-width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 14px;
+    }
+
+    .icon {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .text-item,
+    .date__info {
+        font-size: 1rem;
+    }
+
+    .weather-info {
+        gap: 25px;
+        margin-top: max(20px, 15dvh);
+    }
+
+    .weather-info__large-icon {
+        max-width: 8rem;
+    }
+
+    .temperature-details__item {
+        font-size: 2.5rem;
+        font-weight: 400;
+    }
+
+    .weather-details__items {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .modal {
+        width: calc(100% - 32px);
+    }
+
+    .modal__inner {
+        min-width: 0;
+        padding: 18px;
+    }
+}
